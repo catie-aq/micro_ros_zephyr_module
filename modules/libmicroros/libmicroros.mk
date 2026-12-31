@@ -74,6 +74,7 @@ $(COMPONENT_PATH)/micro_ros_src/src:
 	mkdir micro_ros_src; cd micro_ros_src; \
 	git clone -b ros2 https://github.com/eProsima/micro-CDR src/micro-CDR; \
 	git clone -b ros2 https://github.com/eProsima/Micro-XRCE-DDS-Client src/Micro-XRCE-DDS-Client; \
+	sed -i '0,/^#elif defined(UCLIENT_PLATFORM_ZEPHYR)/s//&\n#include <zephyr\/kernel.h>/' src/Micro-XRCE-DDS-Client/include/uxr/client/profile/multithread/multithread.h; \
 	git clone -b jazzy https://github.com/micro-ROS/rcl src/rcl; \
 	git clone -b jazzy https://github.com/ros2/rclc src/rclc; \
 	git clone -b jazzy https://github.com/micro-ROS/rcutils src/rcutils; \
